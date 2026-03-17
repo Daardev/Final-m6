@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Mascotas</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <header class="encabezado">
+        <div>
+          <h1>Registro Civil de Mascotas</h1>
+          <p>Gestión simple de mascotas y dueños</p>
+        </div>
+        <button id="btn-tema" type="button" class="btn-tema" aria-label="Cambiar tema" title="Cambiar tema"></button>
+      </header>
+
+      <section class="rejilla">
+        <article class="tarjeta">
+          <h2>Registrar mascota</h2>
+          <form id="form-crear">
+            <label for="nombre">Nombre de la mascota</label>
+            <input id="nombre" name="nombre" type="text" required />
+
+            <label for="rut">RUT del dueño</label>
+            <input
+              id="rut"
+              name="rut"
+              type="text"
+              placeholder="Ej: 12.345.678-9"
+              pattern="^[0-9]{1,2}\.?[0-9]{3}\.?[0-9]{3}-?[0-9kK]$"
+              title="Formato esperado: 12.345.678-9"
+              required
+            />
+
+            <button type="submit">Guardar</button>
+          </form>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Buscar por nombre</h2>
+          <form id="form-buscar-nombre">
+            <input id="buscar-nombre" type="text" placeholder="Ej: Firulais" required />
+            <button type="submit">Buscar</button>
+          </form>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Buscar por RUT</h2>
+          <form id="form-buscar-rut">
+            <input
+              id="buscar-rut"
+              type="text"
+              placeholder="Ej: 12.345.678-9"
+              pattern="^[0-9]{1,2}\.?[0-9]{3}\.?[0-9]{3}-?[0-9kK]$"
+              title="Formato esperado: 12.345.678-9"
+              required
+            />
+            <button type="submit">Buscar</button>
+          </form>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Eliminar por nombre</h2>
+          <form id="form-eliminar-nombre">
+            <input id="eliminar-nombre" type="text" required />
+            <button type="submit" class="peligro">Eliminar</button>
+          </form>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Eliminar por RUT</h2>
+          <form id="form-eliminar-rut">
+            <input id="eliminar-rut" type="text" required />
+            <button type="submit" class="peligro">Eliminar</button>
+          </form>
+        </article>
+
+        <article class="tarjeta tarjeta-listado">
+          <div class="fila">
+            <h2>Listado</h2>
+            <button id="btn-cargar" type="button">Actualizar</button>
+          </div>
+          <ul id="lista-mascotas"></ul>
+        </article>
+      </section>
+
+      <p id="mensaje" class="mensaje"></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>
